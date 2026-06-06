@@ -35,22 +35,16 @@ function handleFormSubmit(event) {
     .then(data => {
       const foundImages = data.hits;
 
-      if (foundImages.length === 0) {
+      if (!foundImages || foundImages.length === 0) {
         iziToast.error({
           message:
             'Sorry, there are no images matching your search query. Please try again!',
           position: 'topRight',
         });
-
-        hideLoader();
-        currentForm.reset();
         return;
       }
 
       createGallery(foundImages);
-
-      hideLoader();
-      currentForm.reset();
     })
     .catch(error => {
       console.error('Fetch error:', error);
@@ -59,7 +53,9 @@ function handleFormSubmit(event) {
         message: 'Something went wrong. Please try again later.',
         position: 'topRight',
       });
-
+    })
+    .finally(() => {
       hideLoader();
+      currentForm.reset();
     });
 }
