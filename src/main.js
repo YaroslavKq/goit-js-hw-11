@@ -41,10 +41,9 @@ function handleFormSubmit(event) {
             'Sorry, there are no images matching your search query. Please try again!',
           position: 'topRight',
         });
-        return;
+      } else {
+        createGallery(foundImages);
       }
-
-      createGallery(foundImages);
     })
     .catch(error => {
       console.error('Fetch error:', error);
